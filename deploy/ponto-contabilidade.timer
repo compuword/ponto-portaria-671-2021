@@ -1,0 +1,11 @@
+# Roda a exportacao 3 vezes ao dia (so regera o mes quando algo mudou: batida, ajuste, atestado ou aceite).
+[Unit]
+Description=Ponto: exportacao do espelho para a contabilidade (06:30, 12:30 e 18:30)
+
+[Timer]
+OnCalendar=*-*-* 06,12,18:30:00 America/Sao_Paulo
+RandomizedDelaySec=300
+Persistent=true
+
+[Install]
+WantedBy=timers.target

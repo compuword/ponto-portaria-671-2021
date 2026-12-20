@@ -157,6 +157,20 @@ Sem dependencia de biblioteca externa nenhuma -- so extensoes do PHP core
    Depois disso, todo o resto (criar outros colaboradores, dar admin, reset
    de senha) e feito pela interface.
 
+6. **Exportacao para a contabilidade** (opcional): `src/bin/exporta_contabilidade.php`
+   grava o espelho do mes anterior e do mes atual em `/var/lib/ponto-contabilidade/AAAA-MM/`
+   (PDF, XLSX e CSV de todos, um PDF por colaborador e um `indice.json` com SHA-256 de cada
+   arquivo), para outro sistema (ex. o ERP) oferecer a contabilidade sem acesso ao ponto.
+   So regera quando algo mudou e registra `exportou_espelho` no log. Instalacao:
+
+   ```bash
+   groupadd --system ponto_contab
+   install -d -o app_ponto -g ponto_contab -m 2750 /var/lib/ponto-contabilidade
+   cp deploy/ponto-contabilidade.service deploy/ponto-contabilidade.timer /etc/systemd/system/
+   systemctl daemon-reload && systemctl enable --now ponto-contabilidade.timer
+   sudo -u app_ponto php /var/www/ponto/bin/exporta_contabilidade.php --simular   # so conta
+   ```
+
 ## Estrutura
 
 ```
@@ -176,6 +190,8 @@ src/config.local.php.example    -- template de credenciais (copie e edite)
 src/xlsx.php                    -- gerador de .xlsx do zero (so ZipArchive)
 src/pdf.php                     -- gerador de .pdf do zero (objetos PDF 1.4 a mao)
 src/public/                     -- raiz web (as unicas paginas acessiveis via HTTP)
+src/bin/exporta_contabilidade.php -- exporta o espelho do mes para a contabilidade (so linha de comando)
+deploy/ponto-contabilidade.*    -- service + timer do systemd da exportacao (3x ao dia)
 ```
 
 ## Logo
