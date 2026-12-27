@@ -51,7 +51,7 @@ foreach ($linhas as $l) {
 <link rel="stylesheet" href="/css/style.css">
 </head>
 <body>
-<div class="caixa">
+<div class="caixa" style="max-width:900px">
     <img src="/img/logo.png" alt="Compuword" class="logo">
     <h1>Verificacao de integridade</h1>
     <p><a href="/admin.php">Voltar</a> | <a href="/logout.php">Sair</a></p>
@@ -88,6 +88,7 @@ foreach ($linhas as $l) {
         "Quando" mostra o horario no fuso de cada colaborador; embaixo, em cinza,
         o instante exato em UTC como esta gravado (e como entra na cadeia de hash).
     </p>
+    <div style="overflow-x:auto">
     <table>
         <tr><th>Id</th><th>Funcionario</th><th>Tipo</th><th>Quando</th><th>IP / Estacao</th><th>Obs./Anotacao</th><th></th></tr>
         <?php foreach ($linhas as $l): ?>
@@ -110,6 +111,7 @@ foreach ($linhas as $l) {
         </tr>
         <?php endforeach; ?>
     </table>
+    </div>
 </div>
 <script src="/js/inatividade.js"></script>
 </body>
